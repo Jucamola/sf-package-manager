@@ -1,4 +1,6 @@
+import { Interfaces } from '@oclif/core';
 import { Messages, SfProject } from '@salesforce/core';
+import { Duration } from '@salesforce/kit';
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 import { DependencyResolver } from '../../../../services/dependencyResolver.js';
 import { InstallationKeyResolver } from '../../../../services/installationKeyResolver.js';
@@ -48,7 +50,7 @@ export default class Install extends SfCommand<PackageInstallResult[]> {
       summary: messages.getMessage('flags.wait.summary'),
       unit: 'minutes',
       defaultValue: 0,
-    }),
+    }) as Interfaces.OptionFlag<Duration>,
     force: Flags.boolean({
       char: 'f',
       summary: messages.getMessage('flags.force.summary'),
